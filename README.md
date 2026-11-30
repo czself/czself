@@ -57,14 +57,14 @@
     <source media="(prefers-color-scheme: dark)" srcset="./assets/skill-control-dark.svg" />
     <img src="./assets/skill-control.svg" width="400" alt="电控与实时系统：C/C++、STM32、FreeRTOS、PID、CAN/UART、IMU。" />
   </picture></a>
-  <a href="https://github.com/czself/ros/blob/main/scripts/yolo_inspector.py"><picture>
+  <a href="https://github.com/czself/smart-community/blob/main/sim/scripts/yolo_inspector.py"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/skill-vision-dark.svg" />
     <img src="./assets/skill-vision.svg" width="400" alt="视觉与 ROS 联调：Python、OpenCV、YOLO、ROS Noetic、RGB-D、PaddleOCR。" />
   </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/czself/ros/tree/main/navigation"><picture>
+  <a href="https://github.com/czself/smart-community/tree/main/sim/navigation"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/skill-navigation-dark.svg" />
     <img src="./assets/skill-navigation.svg" width="400" alt="建图定位与导航：GMapping、AMCL、move_base、Navfn、costmap、路径跟随。" />
   </picture></a>
@@ -113,7 +113,7 @@
 ## 联调与验证
 
 **视觉配合运动，导航串联任务，调试追到具体信号与状态。**<br>
-视觉与导航实践来自 [ROS / Gazebo 智慧社区巡检](https://github.com/czself/ros)，电控调试记录来自 [云台项目](https://github.com/czself/gimbal)。
+视觉与导航实践来自 [智慧社区巡检机器人](https://github.com/czself/smart-community)，电控调试记录来自 [云台项目](https://github.com/czself/gimbal)。
 
 <details>
 <summary><b>视觉与运动配合</b> · 图像接入 / 深度与 TF / 识别到行为</summary>
@@ -123,7 +123,7 @@
 - **识别 → 任务行为**：交通灯检测接入通行条件，人物检测接入位置关联与统计；车牌使用 ROI 裁剪、PaddleOCR 和多帧结果核对。
 - **到点 → 稳定取图**：联调位置、航向、拍照时机和画面范围，保留原图、标注图、识别结果及源帧信息。
 
-[视觉节点源码](https://github.com/czself/ros/blob/main/scripts/yolo_inspector.py) · [任务与取图联调](https://github.com/czself/ros/blob/main/scripts/route_executor.py) · [高清 OCR 接入记录](https://github.com/czself/ros/blob/main/docs/agent_context/tasks/task008/ocr_hd_20260928.md)
+[视觉节点源码](https://github.com/czself/smart-community/blob/main/sim/scripts/yolo_inspector.py) · [路线执行器](https://github.com/czself/smart-community/blob/main/sim/scripts/route_executor.py) · [OCR 工作进程](https://github.com/czself/smart-community/blob/main/sim/scripts/paddle_plate_worker.py)
 
 </details>
 
@@ -135,7 +135,7 @@
 - **避障任务**：接入 LaserScan / PointCloud2 障碍信息，以 <code>move_base</code> Action 串联目标点、返回起点、超时处理与进度检查。
 - **验证复盘**：记录路径、位姿、速度命令、任务日志和识别结果，分析到点偏差、定位误差、停滞及任务失败原因。
 
-[导航配置](https://github.com/czself/ros/tree/main/navigation) · [局部路径跟随器](https://github.com/czself/ros/tree/main/ros_packages/forward_path_follower) · [完整任务统计](https://github.com/czself/ros/blob/main/docs/agent_context/tasks/task009/docs20_20260929/REPORT.md)
+[导航配置](https://github.com/czself/smart-community/tree/main/sim/navigation) · [局部路径跟随器](https://github.com/czself/smart-community/tree/main/sim/ros_packages/forward_path_follower) · [仿真运行与验证](https://github.com/czself/smart-community/tree/main/sim)
 
 </details>
 
@@ -154,9 +154,15 @@
 
 ## 更多项目
 
-- **[STM32 双轨教程](https://github.com/czself/stm_regis_hal)**　寄存器 / HAL、外设通信与 FreeRTOS。
-- **[ROS 智慧社区机器人](https://github.com/czself/ros)**　Gazebo 建图、导航、十点巡检与视觉识别。
-- **[YZ Control 战队官网](https://github.com/czself/robot_web_team)**　Next.js / React / TypeScript，战队展示与队员门户。
-- **[TinyVim 终端 IDE](https://github.com/czself/TinyVim-IDE)**　Rust，编译运行、文件浏览与 AI 编辑预览。
+| 项目 | 技术与实现 |
+| --- | --- |
+| [智慧社区巡检机器人](https://github.com/czself/smart-community) | ROS Noetic、Gazebo、GMapping、AMCL、YOLO、PaddleOCR。收录省赛仿真和国赛实车两套巡检实现 |
+| [F22 飞控工程](https://github.com/czself/fly) | STM32F103、HAL、PlatformIO、ToF 与光流。江西省智能车大赛小组第一 |
+| [STM32 双轴云台](https://github.com/czself/gimbal) | STM32F407、BMI088、GM6020，姿态解算、双轴 PID 与 CAN 联调 |
+| [STM32 双轨教程](https://github.com/czself/stm_regis_hal) | STM32F103、寄存器、HAL、FreeRTOS，从外设实验到 Bootloader 与 OTA |
+| [YZ Control 战队官网](https://github.com/czself/robot_web_team) | Next.js、React、TypeScript、Vercel KV，公开官网与队员门户 |
+| [TinyVim 终端 IDE](https://github.com/czself/TinyVim-IDE) | Rust、Ratatui、Crossterm，终端编辑、编译运行与 AI 修改预览 |
+| [课程设计项目](https://github.com/czself/my-projects) | C++、Qt Widgets、Python、PyQt6，CSV 查询工具、API 客户端与教学 IDE |
+| [个人作品集与简历](https://github.com/czself/resume) | React、TypeScript、Vite、Tailwind CSS，项目档案、证据链接与打印简历 |
 
 [浏览全部仓库 ↗](https://github.com/czself?tab=repositories)
