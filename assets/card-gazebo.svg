@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="216" viewBox="0 0 590 216" role="img" aria-labelledby="title desc">
+<title id="title">Gazebo Sim · PR #4162 构建优化</title>
+<desc id="desc">引入 CMake PIC OBJECT library 复用 8 个系统编译产物，38 单测 / 43 集成通过，维护者实测构建耗时降 5%–7%。</desc>
+<defs>
+<linearGradient id="top_card-gazebo" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.85"/><stop offset="100%" stop-color="#4f46e5" stop-opacity="0.2"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="588" height="214" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="24" y="1" width="140" height="2.5" rx="1" fill="url(#top_card-gazebo)"/>
+<text x="26" y="36" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">02 / UPSTREAM OPEN SOURCE · MERGED</text>
+<g transform="translate(536 22)" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="7" cy="21" r="3"/><circle cx="21" cy="21" r="3"/><path d="M7 10v8M13 7h4a4 4 0 0 1 4 4v7"/><path d="M16 4l-3 3 3 3"/></g>
+<text x="26" y="74" fill="#0f172a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">Gazebo Sim · PR #4162 构建优化</text>
+<text x="26" y="108" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400">引入 CMake PIC OBJECT library 复用 8 个系统编译产物，</text>
+<text x="26" y="132" fill="#64748b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400">38 单测 / 43 集成通过，维护者实测构建耗时降 5%–7%。</text>
+<path d="M26 156H564" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="26" y="172" width="60" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="56.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">C++</text>
+<rect x="94" y="172" width="63" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="125.5" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">CMake</text>
+<rect x="165" y="172" width="133" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="231.5" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">PIC Object Lib</text>
+<rect x="306" y="172" width="70" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="341.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">Merged</text>
+<text x="564" y="188" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="end">↗</text>
+</svg>

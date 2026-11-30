@@ -1,108 +1,282 @@
-"""Build original, self-contained light/dark artwork for the profile.
+"""Generate minimalist Swiss-Tech light/dark SVG artwork for github.com/czself.
 
-Visual references: antfu's compact navigation and DenverCoder1's project cards.
-All artwork and copy here are original to this profile; no remote assets required.
+All SVGs are self-contained with zero external dependencies and automatically adapt
+to GitHub light and dark themes via <picture> media queries in README.md.
 """
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "assets"
-SANS = "'Noto Sans CJK SC', 'Microsoft YaHei', Arial, sans-serif"
-MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+MONO = "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
 
 
-def text(x, y, value, size=20, fill="fg", weight=400, font=SANS, spacing=None):
-    tracking = f' letter-spacing="{spacing}"' if spacing is not None else ""
-    return (f'<text x="{x}" y="{y}" fill="{palette[fill]}" '
-            f'font-family="{font}" font-size="{size}" font-weight="{weight}"'
-            f'{tracking}>{escape(value)}</text>')
+def text(x, y, value, size=18, fill="fg", weight=400, font=SANS, spacing=None, anchor=None):
+    attrs = [
+        f'x="{x}"',
+        f'y="{y}"',
+        f'fill="{palette[fill]}"',
+        f'font-family="{font}"',
+        f'font-size="{size}"',
+        f'font-weight="{weight}"',
+    ]
+    if spacing is not None:
+        attrs.append(f'letter-spacing="{spacing}"')
+    if anchor is not None:
+        attrs.append(f'text-anchor="{anchor}"')
+    return f'<text {" ".join(attrs)}>{escape(value)}</text>'
 
 
-def line(x1, y1, x2, y2, width=1):
-    return f'<path d="M{x1} {y1}H{x2}" stroke="{palette["line"]}" stroke-width="{width}"/>' if y1 == y2 else f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{palette["line"]}" stroke-width="{width}"/>'
+def line(x1, y1, x2, y2, color="line", width=1, dash=None):
+    d = f"M{x1} {y1}H{x2}" if y1 == y2 else (f"M{x1} {y1}V{y2}" if x1 == x2 else f"M{x1} {y1}L{x2} {y2}")
+    extra = f' stroke-dasharray="{dash}"' if dash else ""
+    return f'<path d="{d}" stroke="{palette[color]}" stroke-width="{width}"{extra}/>'
 
 
-def rect(x, y, w, h, r=16, fill="panel"):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{palette[fill]}" stroke="{palette["line"]}"/>'
+def save(name, width, height, title, desc, defs, elements):
+    defs_block = f"<defs>\n{chr(10).join(defs)}\n</defs>\n" if defs else ""
+    body = "\n".join(elements)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">\n'
+        f"<title id=\"title\">{escape(title)}</title>\n"
+        f"<desc id=\"desc\">{escape(desc)}</desc>\n"
+        f"{defs_block}{body}\n</svg>\n"
+    )
+    (OUT / f"{name}{suffix}.svg").write_text(svg, encoding="utf-8")
 
 
-def save(name, width, height, title, description, elements):
-    body = '\n'.join(elements)
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-           f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">\n'
-           f'<title id="title">{escape(title)}</title>\n'
-           f'<desc id="desc">{escape(description)}</desc>\n{body}\n</svg>\n')
-    (OUT / f'{name}{suffix}.svg').write_text(svg, encoding='utf-8')
-
-
-def icon(kind):
+def card_icon(kind, x, y):
     paths = {
-        'control': '<rect x="10" y="10" width="32" height="32" rx="7"/><path d="M18 2v8m16-8v8M18 42v8m16-8v8M2 18h8m-8 16h8M42 18h8m-8 16h8"/><path d="M19 27l5 5 10-12"/>',
-        'vision': '<path d="M2 26s9-16 24-16 24 16 24 16-9 16-24 16S2 26 2 26z"/><circle cx="26" cy="26" r="8"/><path d="M2 11V2h9m30 0h9v9M2 41v9h9m30 0h9v-9"/>',
-        'navigation': '<path d="M6 42L20 28l13 8 13-25"/><path d="M33 12l13-1 2 13"/><circle cx="6" cy="42" r="4"/><circle cx="20" cy="28" r="3"/><circle cx="33" cy="36" r="3"/>',
-        'tools': '<rect x="2" y="6" width="48" height="36" rx="6"/><path d="M12 18l7 6-7 6m15 0h12M16 48h20m-10-6v6"/>',
+        "robot": (
+            '<rect x="5" y="7" width="18" height="14" rx="4"/>'
+            '<path d="M14 2v5M2 14h3M23 14h3M9.5 14h.01M18.5 14h.01M10 18h8"/>'
+        ),
+        "pr": (
+            '<circle cx="7" cy="7" r="3"/><circle cx="7" cy="21" r="3"/><circle cx="21" cy="21" r="3"/>'
+            '<path d="M7 10v8M13 7h4a4 4 0 0 1 4 4v7"/><path d="M16 4l-3 3 3 3"/>'
+        ),
+        "chip": (
+            '<rect x="7" y="7" width="14" height="14" rx="2.5"/>'
+            '<path d="M10 2v5M18 2v5M10 21v5M18 21v5M2 10h5M2 18h5M21 10h5M21 18h5"/>'
+            '<path d="M11 14h6"/>'
+        ),
+        "nav": (
+            '<path d="M4 22L12 14l6 4 6-13"/><path d="M19 5h5v5"/>'
+            '<circle cx="4" cy="22" r="2.2"/><circle cx="12" cy="14" r="2"/><circle cx="18" cy="18" r="2"/>'
+        ),
     }
-    return f'<g transform="translate(510 30)" fill="none" stroke="{palette["muted"]}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{paths[kind]}</g>'
+    return (
+        f'<g transform="translate({x} {y})" fill="none" stroke="{palette["accent"]}" '
+        f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{paths[kind]}</g>'
+    )
+
+
+def pill(x, y, label, bg="pill_bg", stroke="line", fg="muted"):
+    units = sum(1.65 if ord(ch) > 127 else 1.0 for ch in label)
+    w = max(60, int(units * 7.8 + 24))
+    return w, (
+        f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="6" fill="{palette[bg]}" stroke="{palette[stroke]}"/>'
+        + text(x + w / 2, y + 16, label, 11, fg, 500, MONO, anchor="middle")
+    )
 
 
 for dark in (False, True):
-    suffix = '-dark' if dark else ''
-    palette = ({'bg': '#0d1117', 'panel': '#14191f', 'inset': '#10151b', 'fg': '#f1f3f5', 'muted': '#a0a9b4', 'line': '#323a43'}
-               if dark else
-               {'bg': '#ffffff', 'panel': '#f8f9fa', 'inset': '#ffffff', 'fg': '#171c22', 'muted': '#5c6773', 'line': '#d8dde3'})
+    suffix = "-dark" if dark else ""
+    palette = (
+        {
+            "bg": "#080c14",
+            "panel": "#0d1320",
+            "inset": "#090e18",
+            "fg": "#f4f7fb",
+            "fg_soft": "#cbd5e1",
+            "muted": "#8b9ab0",
+            "line": "#1e2a3d",
+            "line_strong": "#2d3f5a",
+            "accent": "#38bdf8",
+            "accent2": "#818cf8",
+            "green": "#34d399",
+            "green_bg": "#0b2420",
+            "green_line": "#164e42",
+            "pill_bg": "#111927",
+            "dot": "#1e2d44",
+        }
+        if dark
+        else {
+            "bg": "#ffffff",
+            "panel": "#f8fafc",
+            "inset": "#ffffff",
+            "fg": "#0f172a",
+            "fg_soft": "#334155",
+            "muted": "#64748b",
+            "line": "#e2e8f0",
+            "line_strong": "#cbd5e1",
+            "accent": "#0284c7",
+            "accent2": "#4f46e5",
+            "green": "#059669",
+            "green_bg": "#ecfdf5",
+            "green_line": "#a7f3d0",
+            "pill_bg": "#f1f5f9",
+            "dot": "#cbd5e1",
+        }
+    )
 
-    hero = [rect(1, 1, 1198, 418, 22),
-            text(44, 43, 'CZSELF / ROBOTICS ENGINEERING', 14, 'muted', 500, MONO, 1.8),
-            text(37, 193, 'czself', 148, 'fg', 800, 'Arial, Helvetica, sans-serif', -7),
-            text(46, 240, '电控实现 · 视觉联调 · 建图导航', 25, 'muted'),
-            line(738, 80, 738, 240),
-            line(44, 282, 1156, 282)]
-    for n, label, y in [('01', 'CONTROL', 114), ('02', 'PERCEPTION', 169), ('03', 'NAVIGATION', 224)]:
-        hero.extend([text(788, y, n, 15, 'muted', 400, MONO), text(836, y, label, 25, 'fg', 500, MONO, 0.4)])
-    for x, label, headline, subtitle in [
-        (44, 'BUILT / RM2026', '步兵整车电控', '完整实现与整车联调'),
-        (425, 'AWARD / ROBOMASTER', '全国二等奖', '1v1 步兵对抗赛'),
-        (816, 'CURRENT FOCUS', '步兵 → 哨兵', '当前负责算法开发')]:
-        hero.extend([text(x, 319, label, 13, 'muted', 500, MONO, 1),
-                     text(x, 358, headline, 29, 'fg', 700),
-                     text(x, 389, subtitle, 19, 'muted')])
-    hero.extend([line(392, 312, 392, 390), line(782, 312, 782, 390)])
-    save('profile-hero', 1200, 420, 'czself · RoboMaster robotics',
-         '完整实现 RM2026 步兵整车电控；RoboMaster 1v1 步兵对抗赛全国二等奖；目前负责步兵改哨兵算法开发。', hero)
+    # 1. Hero Banner (1200 x 380)
+    hero_defs = [
+        f'<pattern id="dots{suffix}" width="24" height="24" patternUnits="userSpaceOnUse">'
+        f'<circle cx="2" cy="2" r="1" fill="{palette["dot"]}" opacity="{0.55 if dark else 0.45}"/></pattern>',
+        f'<radialGradient id="glow{suffix}" cx="78%" cy="18%" r="52%">'
+        f'<stop offset="0%" stop-color="{palette["accent"]}" stop-opacity="{0.18 if dark else 0.11}"/>'
+        f'<stop offset="55%" stop-color="{palette["accent2"]}" stop-opacity="{0.07 if dark else 0.04}"/>'
+        f'<stop offset="100%" stop-color="{palette["bg"]}" stop-opacity="0"/></radialGradient>',
+        f'<linearGradient id="accentBar{suffix}" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{palette["accent"]}"/>'
+        f'<stop offset="100%" stop-color="{palette["accent2"]}"/></linearGradient>',
+    ]
+    hero = [
+        f'<rect x="1" y="1" width="1198" height="378" rx="18" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
+        f'<rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#dots{suffix})"/>',
+        f'<rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#glow{suffix})"/>',
+        f'<rect x="44" y="34" width="372" height="28" rx="14" fill="{palette["green_bg"]}" stroke="{palette["green_line"]}"/>',
+        f'<circle cx="62" cy="48" r="4" fill="{palette["green"]}"/>',
+        text(76, 52, "OPEN TO INTERNSHIP · EMBEDDED & ROBOTICS", 11.5, "green", 600, MONO, 0.6),
+        text(44, 134, "施震", 64, "fg", 700, SANS, -1),
+        text(184, 132, "/ czself", 28, "muted", 400, MONO, -0.5),
+        f'<rect x="44" y="152" width="52" height="3" rx="1.5" fill="url(#accentBar{suffix})"/>',
+        text(44, 192, "从 STM32 底层固件，到整车实时控制与自主导航。", 22, "fg_soft", 500),
+        text(44, 224, "豫章师范学院 · 软件工程（2029届）· 机器人社团创始人 · 68 讲 STM32 双轨课程作者", 14.5, "muted", 400),
+        # Right side mini architecture layers card
+        f'<rect x="748" y="34" width="408" height="206" rx="12" fill="{palette["inset"]}" stroke="{palette["line_strong"]}"/>',
+        text(768, 59, "FULL-STACK ARCHITECTURE", 10.5, "accent", 600, MONO, 1.1),
+        text(1136, 59, "VERIFIED", 10, "green", 600, MONO, 0.8, anchor="end"),
+        line(748, 72, 1156, 72, "line"),
+    ]
+    layers = [
+        ("L4 · AUTONOMY", "ROS2 · Point-LIO · Nav2 · 红外/双视角"),
+        ("L3 · LINK", "UART / DMA · CRC16 · 原图位姿异步留存"),
+        ("L2 · CONTROL", "STM32F407 · FreeRTOS · CAN 9 路电机"),
+        ("L1 · FIRMWARE", "寄存器/HAL 双轨 · Bootloader · 3 通道 OTA"),
+    ]
+    for i, (tag, desc_txt) in enumerate(layers):
+        ly = 84 + i * 37
+        hero.extend([
+            f'<rect x="764" y="{ly}" width="376" height="30" rx="6" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
+            f'<rect x="764" y="{ly + 5}" width="2.5" height="20" rx="1" fill="{palette["accent"]}"/>',
+            text(776, ly + 19, tag, 10, "accent", 600, MONO, 0.5),
+            text(886, ly + 19, desc_txt, 11.5, "fg_soft", 500),
+        ])
 
-    project = [rect(1, 1, 1198, 234, 18),
-               text(40, 40, 'SELECTED WORK / YZ CONTROL', 13, 'muted', 500, MONO, 1.4),
-               text(36, 112, 'RM2026', 68, 'fg', 700, 'Arial, Helvetica, sans-serif', -2),
-               text(40, 153, '步兵机器人 · 整车电控', 26, 'fg', 500),
-               text(40, 199, 'STM32F407  /  C & C++  /  CAN', 15, 'muted', 400, MONO)]
-    for x, y, label, title in [(650, 25, '01 / CHASSIS', '底盘运动控制'), (920, 25, '02 / GIMBAL', '云台姿态控制'),
-                                (650, 127, '03 / SHOOTER', '发射机构协同'), (920, 127, '04 / INPUT', '遥控与通信')]:
-        project.extend([rect(x, y, 248, 83, 10, 'inset'), text(x+20, y+27, label, 12, 'muted', 400, MONO, 1), text(x+20, y+61, title, 25, 'fg', 600)])
-    save('project-rm2026', 1200, 236, 'RM2026 · 步兵整车电控',
-         'YZ Control 战队项目。底盘运动控制、云台姿态控制、发射机构协同及遥控通信。', project)
+    # Bottom 4 metrics bar
+    hero.append(line(44, 266, 1156, 266, "line"))
+    metrics = [
+        ("ROBOMASTER", "全国 16 强 / 32 强", "9 路电机整车电控独立开发"),
+        ("OPEN SOURCE", "Gazebo PR #4162", "上游 main 已合并 · 提速 5%–7%"),
+        ("FIRMWARE & OTA", "68 讲 STM32 双轨", "Bootloader IAP · 三通道 OTA"),
+        ("SIM & REAL CAR", "省赛一等 · 76 项单测", "智慧社区仿真 + 国赛实车代码"),
+    ]
+    for idx, (eyebrow, big, sub) in enumerate(metrics):
+        mx = 44 + idx * 284
+        if idx > 0:
+            hero.append(line(mx - 22, 286, mx - 22, 354, "line"))
+        hero.extend([
+            text(mx, 296, eyebrow, 10.5, "muted", 600, MONO, 1.0),
+            text(mx, 326, big, 21, "fg", 700),
+            text(mx, 350, sub, 13, "muted", 400),
+        ])
 
-    cards = [
-        ('skill-control', 'control', '01 / CONTROL', '电控与实时系统',
-         ['C/C++ · STM32 · FreeRTOS', 'PID · CAN/UART · IMU'],
-         ['驱动接入、闭环控制与状态管理', '从外设调试到步兵整车联调']),
-        ('skill-vision', 'vision', '02 / PERCEPTION', '视觉与 ROS 联调',
-         ['Python · OpenCV · YOLO', 'ROS Noetic · RGB-D · PaddleOCR'],
-         ['图像、深度与 TF 坐标对齐', '将识别结果接入机器人行为']),
-        ('skill-navigation', 'navigation', '03 / NAVIGATION', '建图定位与导航',
-         ['GMapping · AMCL · move_base', 'Navfn · costmap · 路径跟随'],
-         ['从地图构建到多点任务执行', '联调规划、避障与末端对齐']),
-        ('skill-tools', 'tools', '04 / ENGINEERING', '仿真与工程验证',
-         ['Gazebo · RViz · rosbag', 'GDB · OpenOCD · VOFA+'],
-         ['运行记录、故障定位与回归', 'Linux · Docker · CMake · PlatformIO'])]
-    for name, kind, eyebrow, title, keywords, lines in cards:
-        elements = [rect(9, 9, 582, 312, 18),
-                    text(36, 49, eyebrow, 13, 'muted', 500, MONO, 1.2), icon(kind),
-                    text(34, 115, title, 34, 'fg', 700),
-                    text(36, 159, keywords[0], 21, 'fg', 400),
-                    text(36, 192, keywords[1], 20, 'muted', 400),
-                    line(36, 222, 564, 222),
-                    text(36, 261, lines[0], 21, 'muted'),
-                    text(36, 293, lines[1], 20, 'muted')]
-        save(name, 600, 330, title, '；'.join(keywords+lines), elements)
+    save(
+        "profile-hero",
+        1200,
+        380,
+        "施震 (czself) · 嵌入式与机器人电控",
+        "RM2026 步兵整车电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、68 讲 STM32 双轨与 OTA 课程、智慧社区省赛仿真与国赛实车。",
+        hero_defs,
+        hero,
+    )
 
-print('Generated 12 original SVG assets (light/dark).')
+    # 2. Four Flagship Project Cards (590 x 216 each -> crisp 2x2 grid)
+    project_cards = [
+        (
+            "card-rm",
+            "robot",
+            "01 / ROBOMASTER · FULL-VEHICLE",
+            "RM2026 步兵 & RM2027 哨兵",
+            "独立完成 9 路电机整车电控（全国16强/32强），",
+            "现推进 ROS2 自瞄、Point-LIO 定位与 Nav2 全向导航。",
+            ["STM32F407", "FreeRTOS", "CAN", "ROS2 / Nav2"],
+        ),
+        (
+            "card-gazebo",
+            "pr",
+            "02 / UPSTREAM OPEN SOURCE · MERGED",
+            "Gazebo Sim · PR #4162 构建优化",
+            "引入 CMake PIC OBJECT library 复用 8 个系统编译产物，",
+            "38 单测 / 43 集成通过，维护者实测构建耗时降 5%–7%。",
+            ["C++", "CMake", "PIC Object Lib", "Merged"],
+        ),
+        (
+            "card-stm32",
+            "chip",
+            "03 / FIRMWARE & BOOTLOADER · 68 LESSONS",
+            "STM32 寄存器/HAL 双轨课程 & OTA",
+            "独立编写并实操验证 68 讲社团培训课程，覆盖外设、",
+            "FreeRTOS、Bootloader IAP（VTOR/MSP）与三通道 OTA。",
+            ["STM32F103", "REG + HAL", "Bootloader", "UART/CAN/LoRa"],
+        ),
+        (
+            "card-community",
+            "nav",
+            "04 / SIM & REAL CAR · 76 UNIT TESTS",
+            "智慧社区巡检（省赛仿真 & 国赛实车）",
+            "省赛 Gazebo 十点巡检获一等奖；国赛实车实现站点调度、",
+            "红外热点检测、停车区双视角去重与原图位姿离线重放。",
+            ["ROS Noetic", "MO-ASSEMBOTS-X", "红外/视觉", "19+57 Tests"],
+        ),
+    ]
+
+    for name, kind, eyebrow, title, line1, line2, tags in project_cards:
+        cdefs = [
+            f'<linearGradient id="top_{name}{suffix}" x1="0" y1="0" x2="1" y2="0">'
+            f'<stop offset="0%" stop-color="{palette["accent"]}" stop-opacity="0.85"/>'
+            f'<stop offset="100%" stop-color="{palette["accent2"]}" stop-opacity="0.2"/></linearGradient>'
+        ]
+        els = [
+            f'<rect x="1" y="1" width="588" height="214" rx="14" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
+            f'<rect x="24" y="1" width="140" height="2.5" rx="1" fill="url(#top_{name}{suffix})"/>',
+            text(26, 36, eyebrow, 10.5, "accent", 600, MONO, 0.9),
+            card_icon(kind, 536, 22),
+            text(26, 74, title, 22, "fg", 700),
+            text(26, 108, line1, 14, "fg_soft", 400),
+            text(26, 132, line2, 14, "muted", 400),
+            line(26, 156, 564, 156, "line"),
+        ]
+        px = 26
+        for t in tags:
+            w, p_svg = pill(px, 172, t)
+            els.append(p_svg)
+            px += w + 8
+        els.append(text(564, 188, "↗", 15, "accent", 600, MONO, anchor="end"))
+        save(name, 590, 216, title, f"{line1}{line2}", cdefs, els)
+
+    # 3. Compact 3-Column Tech Stack Strip (1200 x 190)
+    stack_cols = [
+        ("01 // EMBEDDED & RTOS", "嵌入式底层与固件", "C / C++ · STM32F1/F4（寄存器 & HAL）· FreeRTOS", "CAN · UART/DMA · SPI/I²C · Bootloader IAP · 三通道 OTA"),
+        ("02 // CONTROL & ROBOTICS", "整车电控与机器人软件", "串级 PID · Yaw 前馈 · 旋转优先分配 · BMI088/EKF", "ROS / ROS2 · Point-LIO · small_gicp · Nav2 · 红外/视觉"),
+        ("03 // BUILD & VERIFICATION", "构建、调试与验证体系", "Linux · Git · CMake / Ninja · PlatformIO · Docker", "DAP-Link · OpenOCD / GDB · VOFA+ · 主机与离线回归测试"),
+    ]
+    stack_els = [
+        f'<rect x="1" y="1" width="1198" height="188" rx="14" fill="{palette["panel"]}" stroke="{palette["line"]}"/>'
+    ]
+    for i, (kicker, title, row1, row2) in enumerate(stack_cols):
+        cx = 34 + i * 392
+        if i > 0:
+            stack_els.append(line(cx - 22, 26, cx - 22, 162, "line"))
+        stack_els.extend([
+            text(cx, 44, kicker, 10.5, "accent", 600, MONO, 0.9),
+            text(cx, 76, title, 19, "fg", 700),
+            text(cx, 114, row1, 13, "fg_soft", 500),
+            text(cx, 142, row2, 12.5, "muted", 400),
+        ])
+    save("stack-strip", 1200, 190, "技术栈总览", "嵌入式底层、整车电控与机器人软件、构建调试与验证体系。", [], stack_els)
+
+print("Generated minimalist Swiss-Tech light/dark SVG suite in assets/.")

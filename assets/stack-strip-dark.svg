@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-labelledby="title desc">
+<title id="title">技术栈总览</title>
+<desc id="desc">嵌入式底层、整车电控与机器人软件、构建调试与验证体系。</desc>
+<rect x="1" y="1" width="1198" height="188" rx="14" fill="#0d1320" stroke="#1e2a3d"/>
+<text x="34" y="44" fill="#38bdf8" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">01 // EMBEDDED &amp; RTOS</text>
+<text x="34" y="76" fill="#f4f7fb" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">嵌入式底层与固件</text>
+<text x="34" y="114" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500">C / C++ · STM32F1/F4（寄存器 &amp; HAL）· FreeRTOS</text>
+<text x="34" y="142" fill="#8b9ab0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400">CAN · UART/DMA · SPI/I²C · Bootloader IAP · 三通道 OTA</text>
+<path d="M404 26V162" stroke="#1e2a3d" stroke-width="1"/>
+<text x="426" y="44" fill="#38bdf8" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">02 // CONTROL &amp; ROBOTICS</text>
+<text x="426" y="76" fill="#f4f7fb" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">整车电控与机器人软件</text>
+<text x="426" y="114" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500">串级 PID · Yaw 前馈 · 旋转优先分配 · BMI088/EKF</text>
+<text x="426" y="142" fill="#8b9ab0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400">ROS / ROS2 · Point-LIO · small_gicp · Nav2 · 红外/视觉</text>
+<path d="M796 26V162" stroke="#1e2a3d" stroke-width="1"/>
+<text x="818" y="44" fill="#38bdf8" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">03 // BUILD &amp; VERIFICATION</text>
+<text x="818" y="76" fill="#f4f7fb" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700">构建、调试与验证体系</text>
+<text x="818" y="114" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500">Linux · Git · CMake / Ninja · PlatformIO · Docker</text>
+<text x="818" y="142" fill="#8b9ab0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="400">DAP-Link · OpenOCD / GDB · VOFA+ · 主机与离线回归测试</text>
+</svg>
