@@ -5,11 +5,11 @@
 
 <p align="center">
   <samp>
-    <a href="https://czself-rm-resume.zhen-he38.chatgpt.site/#/resume"><b>在线简历 ↗</b></a>　·　
+    <a href="https://czself.github.io/resume/#/resume"><b>在线简历 ↗</b></a>　·　
+    <a href="https://czself.github.io/resume/"><b>作品集网站 ↗</b></a>　·　
     <a href="#核心项目">01 核心项目</a>　·　
     <a href="#技术栈">02 技术栈</a>　·　
-    <a href="#架构与验证">03 架构与验证</a>　·　
-    <a href="#更多仓库">04 更多仓库</a>
+    <a href="#架构与验证">03 架构与验证</a>
   </samp>
 </p>
 
@@ -113,6 +113,6 @@
   <samp>
     <b>求职意向</b>：嵌入式软件 / 机器人电控实习（可立即到岗 · 城市不限）<br>
     <b>荣誉资质</b>：RoboMaster 1v1 全国16强 · 3v3 全国32强 · 智慧社区省赛一等奖 · 全国计算机等级考试二级<br>
-    <a href="mailto:3421798408sz@gmail.com">3421798408sz@gmail.com</a>　·　<a href="https://czself-rm-resume.zhen-he38.chatgpt.site">作品集网站 ↗</a>　·　<a href="https://gitee.com/sz___sz">Gitee ↗</a>
+    <a href="mailto:3421798408sz@gmail.com">3421798408sz@gmail.com</a>　·　<a href="https://czself.github.io/resume/">作品集网站 ↗</a>　·　<a href="https://gitee.com/sz___sz">Gitee ↗</a>
   </samp>
 </p>
