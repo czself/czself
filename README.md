@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-hero-dark.svg" />
-  <img src="./assets/profile-hero.svg" width="100%" alt="施震 (czself) · 嵌入式软件与机器人电控：RM2026 步兵整车电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、68 讲 STM32 双轨与 OTA 课程、智慧社区省赛仿真与国赛实车。" />
+  <img src="./assets/profile-hero.svg" width="100%" alt="施震 (czself) · 嵌入式软件与机器人电控：RM2026 步兵整车电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、68 讲 STM32 双轨与 OTA 课程、AIC 智慧社区省赛一等奖与全国二等奖。" />
 </picture>
 
 <p align="center">
@@ -42,7 +42,7 @@
   <a href="https://github.com/czself/smart-community">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-community-dark.svg" />
-      <img src="./assets/card-community.svg" width="49%" alt="智慧社区巡检（省赛仿真 & 国赛实车）：ROS Noetic / Gazebo 省赛一等奖，MO-ASSEMBOTS-X 实车红外与视觉系统，通过 19+57 项测试。" />
+      <img src="./assets/card-community.svg" width="49%" alt="智慧社区巡检（省赛仿真 & 国赛实车）：ROS Noetic / Gazebo 省赛一等奖、全国二等奖，MO-ASSEMBOTS-X 实车红外与视觉系统，通过 19+57 项测试。" />
     </picture>
   </a>
 </p>
@@ -92,7 +92,7 @@
 
 <br>
 
-- **省赛仿真（省赛一等奖）**：ROS Noetic + Gazebo Classic，集成 GMapping / AMCL / Navfn、C++ `ForwardPathFollower` 与速度门控（白线禁行、绿灯放行），打通 Py3.8 ROS 与 Py3.12 PaddleOCR / YOLO 跨环境接口。
+- **省赛仿真（省赛一等奖）· 总决赛全国二等奖**：ROS Noetic + Gazebo Classic，集成 GMapping / AMCL / Navfn、C++ `ForwardPathFollower` 与速度门控（白线禁行、绿灯放行），打通 Py3.8 ROS 与 Py3.12 PaddleOCR / YOLO 跨环境接口。
 - **国赛实车（MO-ASSEMBOTS-X）**：站点导航调度、用时预算与裁判上报；实现 [亮灯饱和中心判据](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/light_white.py)、[停车区双视角按方位去重](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/bikes.py)、[红外逐层热点检测](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/thermal.py) 及 [原图位姿异步留存重放](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/raw_frames.py)。
 - **离线验证**：通过 **19 项省赛仿真测试** 与 **57 项国赛实车源码测试**。
 
@@ -112,7 +112,7 @@
 <p align="center">
   <samp>
     <b>求职意向</b>：嵌入式软件 / 机器人电控实习（可立即到岗 · 城市不限）<br>
-    <b>荣誉资质</b>：RoboMaster 1v1 全国16强 · 3v3 全国32强 · 智慧社区省赛一等奖 · 全国计算机等级考试二级<br>
+    <b>荣誉资质</b>：RoboMaster 1v1 全国16强 · 3v3 全国32强 · AIC 智慧社区省赛一等奖 · 全国二等奖 · 全国计算机等级考试二级<br>
     <a href="mailto:3421798408sz@gmail.com">3421798408sz@gmail.com</a>　·　<a href="https://czself.github.io/resume/">作品集网站 ↗</a>　·　<a href="https://gitee.com/sz___sz">Gitee ↗</a>
   </samp>
 </p>
