@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-hero-dark.svg" />
-  <img src="./assets/profile-hero.svg" width="100%" alt="施震 (czself) · 嵌入式软件与机器人电控：RM2026 步兵整车电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、68 讲 STM32 双轨与 OTA 课程、AIC 智慧社区省赛一等奖与全国二等奖。" />
+  <img src="./assets/profile-hero.svg" width="100%" alt="施震 (czself) · 嵌入式软件与机器人电控：RM2027 哨兵实车 3D 定位与边转边导航、RM2026 步兵 9 路电机电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、智慧社区全国二等奖与 68 讲 STM32 双轨课程。" />
 </picture>
 
 <p align="center">
@@ -16,10 +16,10 @@
 ## 核心项目
 
 <p align="center">
-  <a href="https://github.com/totrytakeoff/RM2027">
+  <a href="https://github.com/czself/rm2027-sentry">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-rm-dark.svg" />
-      <img src="./assets/card-rm.svg" width="49%" alt="RM2026 步兵 & RM2027 哨兵：9 路电机整车电控独立开发，全国16强/32强，现推进 ROS2 自瞄与导航集成。" />
+      <img src="./assets/card-rm.svg" width="49%" alt="RM2027 哨兵实车 & RM2026 步兵：15.9 kg 倒装 Mid-360 实机 3D 定位（5–6 cm 首锁）与 0.08 s 相位超前边转边导航，及 RM2026 9 路电机整车电控（全国16强/32强）。" />
     </picture>
   </a>
   &nbsp;
@@ -42,7 +42,7 @@
   <a href="https://github.com/czself/smart-community">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-community-dark.svg" />
-      <img src="./assets/card-community.svg" width="49%" alt="智慧社区巡检（省赛仿真 & 国赛实车）：ROS Noetic / Gazebo 省赛一等奖、全国二等奖，MO-ASSEMBOTS-X 实车红外与视觉系统，通过 19+57 项测试。" />
+      <img src="./assets/card-community.svg" width="49%" alt="智慧社区巡检（国赛实车 & 省赛仿真）：AIC 全国二等奖 / 省赛一等奖，MO-ASSEMBOTS-X 实车红外与视觉系统，通过 19+57 项离线单测。" />
     </picture>
   </a>
 </p>
@@ -57,7 +57,7 @@
 ## 架构与验证
 
 <details>
-<summary><b>01 · RM2026 / RM2027 整车控制架构与源码入口</b>（底盘 · 云台 · 发射 · FreeRTOS · 自瞄/导航）</summary>
+<summary><b>01 · RM2027 哨兵实车 3D 边转边导航 & RM2026 步兵电控源码入口</b>（Mid-360 · Point-LIO · Spin-Nav · FreeRTOS · CAN）</summary>
 
 <br>
 
@@ -72,7 +72,9 @@
 | **双轴云台** | BMI088 / EKF + 双 GM6020 串级 PID、基座转速估计与 Yaw 电流前馈、Pitch 软限位 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/gimbal) |
 | **发射机构** | 摩擦轮双阈值就绪门控、单发请求锁存、连发堵转限时反转重试与失败锁止 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/shoot) |
 | **系统安全** | FreeRTOS 姿态快照与命令邮箱、命令租约、反馈超时与遥控失联保护 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/command) |
-| **哨兵进阶** | ROS2 海康相机自瞄适配（UART/DMA + CRC16）；Point-LIO / small_gicp + Nav2（ThetaStar / PB OmniPID / CollisionMonitor）Gazebo 0.3/0.5/0.8 m/s 分档仿真 · [仓库](https://github.com/totrytakeoff/RM2027) |
+| **哨兵 3D 定位** | 15.9 kg 倒装 Mid-360 实车部署 `Point-LIO → odom_base_bridge → cloud_to_odom → small_gicp`；去噪先验图回环 Z 抖动 **3.1 cm**；自研 `auto_init_pose_3d.py`（2D 墙体相关 + 3D KD-Tree），实测首锁中位误差 **~5–6 cm** · [实车仓库](https://github.com/czself/rm2027-sentry) |
+| **边转边导航** | `PB OmniPID → spin_cmd_mixer → velocity_smoother → collision_monitor → /cmd_vel`；行进 **3.4 rad/s** 叠加 **0.08 s 相位超前解耦**消除画弧/螺旋；到点在 `/nav_active && /gicp_healthy` 门控下切换 **5.5 rad/s** 原地驻守；实时 `/scan` 切片（0.12–1.20 m）检出 20 cm 高地边缘与四层防撞阻尼 · [导航包](https://github.com/czself/rm2027-sentry/tree/main/nav2027_real) |
+| **自瞄与电控** | C-Board（STM32F407 / FreeRTOS）100 W 功率友好解耦 + 海康相机自瞄 UART/DMA & CRC16 通信链路 · [下位机](https://github.com/czself/rm2027-sentry/tree/main/c-board) · [仿真基线](https://github.com/totrytakeoff/RM2027) |
 
 </details>
 
@@ -88,12 +90,12 @@
 </details>
 
 <details>
-<summary><b>03 · 智慧社区巡检（省赛 Gazebo 仿真 & 国赛 MO-ASSEMBOTS-X 实车）</b></summary>
+<summary><b>03 · 智慧社区巡检（全国二等奖 / 省赛一等奖 · 仿真 & MO-ASSEMBOTS-X 实车）</b></summary>
 
 <br>
 
-- **省赛仿真（省赛一等奖）· 总决赛全国二等奖**：ROS Noetic + Gazebo Classic，集成 GMapping / AMCL / Navfn、C++ `ForwardPathFollower` 与速度门控（白线禁行、绿灯放行），打通 Py3.8 ROS 与 Py3.12 PaddleOCR / YOLO 跨环境接口。
-- **国赛实车（MO-ASSEMBOTS-X）**：站点导航调度、用时预算与裁判上报；实现 [亮灯饱和中心判据](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/light_white.py)、[停车区双视角按方位去重](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/bikes.py)、[红外逐层热点检测](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/thermal.py) 及 [原图位姿异步留存重放](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/raw_frames.py)。
+- **省赛仿真（省赛一等奖）**：ROS Noetic + Gazebo Classic，集成 GMapping / AMCL / Navfn、C++ `ForwardPathFollower` 与速度门控（白线禁行、绿灯放行），打通 Py3.8 ROS 与 Py3.12 PaddleOCR / YOLO 跨环境接口。
+- **国赛实车（全国二等奖 · MO-ASSEMBOTS-X）**：站点导航调度、用时预算与裁判上报；实现 [亮灯饱和中心判据](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/light_white.py)、[停车区双视角按方位去重](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/bikes.py)、[红外逐层热点检测](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/thermal.py) 及 [原图位姿异步留存重放](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/raw_frames.py)。
 - **离线验证**：通过 **19 项省赛仿真测试** 与 **57 项国赛实车源码测试**。
 
 </details>
@@ -112,7 +114,7 @@
 <p align="center">
   <samp>
     <b>求职意向</b>：嵌入式软件 / 机器人电控实习（可立即到岗 · 城市不限）<br>
-    <b>荣誉资质</b>：RoboMaster 1v1 全国16强 · 3v3 全国32强 · AIC 智慧社区省赛一等奖 · 全国二等奖 · 全国计算机等级考试二级<br>
+    <b>荣誉资质</b>：RoboMaster 1v1 全国16强 · 3v3 全国32强 · AIC 智慧社区全国二等奖（省赛一等奖）· 全国计算机等级考试二级<br>
     <a href="mailto:3421798408sz@gmail.com">3421798408sz@gmail.com</a>　·　<a href="https://czself.github.io/resume/">作品集网站 ↗</a>　·　<a href="https://gitee.com/sz___sz">Gitee ↗</a>
   </samp>
 </p>

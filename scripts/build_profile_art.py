@@ -152,7 +152,7 @@ for dark in (False, True):
         line(748, 72, 1156, 72, "line"),
     ]
     layers = [
-        ("L4 · AUTONOMY", "ROS2 · Point-LIO · Nav2 · 红外/双视角"),
+        ("L4 · AUTONOMY", "Mid-360 · Point-LIO · 边转边导航 · 红外视觉"),
         ("L3 · LINK", "UART / DMA · CRC16 · 原图位姿异步留存"),
         ("L2 · CONTROL", "STM32F407 · FreeRTOS · CAN 9 路电机"),
         ("L1 · FIRMWARE", "寄存器/HAL 双轨 · Bootloader · 3 通道 OTA"),
@@ -169,10 +169,10 @@ for dark in (False, True):
     # Bottom 4 metrics bar
     hero.append(line(44, 266, 1156, 266, "line"))
     metrics = [
-        ("ROBOMASTER", "全国 16 强 / 32 强", "9 路电机整车电控独立开发"),
+        ("RM2027 · REAL ROBOT", "5–6 cm · 3.4 rad/s", "15.9 kg 实车 3D 首锁与边转边导航"),
+        ("ROBOMASTER & AIC", "全国 16 强 · 国二", "RM 1v1/3v3 + 智慧社区全国二等"),
         ("OPEN SOURCE", "Gazebo PR #4162", "上游 main 已合并 · 提速 5%–7%"),
         ("FIRMWARE & OTA", "68 讲 STM32 双轨", "Bootloader IAP · 三通道 OTA"),
-        ("SIM & REAL CAR", "省赛一等 · 76 项单测", "智慧社区仿真 + 国赛实车代码"),
     ]
     for idx, (eyebrow, big, sub) in enumerate(metrics):
         mx = 44 + idx * 284
@@ -189,7 +189,7 @@ for dark in (False, True):
         1200,
         380,
         "施震 (czself) · 嵌入式与机器人电控",
-        "RM2026 步兵整车电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、68 讲 STM32 双轨与 OTA 课程、智慧社区省赛仿真与国赛实车。",
+        "RM2027 哨兵实车 3D 定位与边转边导航、RM2026 步兵 9 路电机电控（全国16/32强）、Gazebo Sim PR #4162 上游合并、智慧社区全国二等奖与 68 讲 STM32 双轨课程。",
         hero_defs,
         hero,
     )
@@ -199,11 +199,11 @@ for dark in (False, True):
         (
             "card-rm",
             "robot",
-            "01 / ROBOMASTER · FULL-VEHICLE",
-            "RM2026 步兵 & RM2027 哨兵",
-            "独立完成 9 路电机整车电控（全国16强/32强），",
-            "现推进 ROS2 自瞄、Point-LIO 定位与 Nav2 全向导航。",
-            ["STM32F407", "FreeRTOS", "CAN", "ROS2 / Nav2"],
+            "01 / ROBOMASTER · REAL ROBOT 3D SPIN-NAV",
+            "RM2027 哨兵实车 & RM2026 步兵",
+            "15.9 kg 倒装 Mid-360 实机定位（5–6 cm 首锁 / 3.1 cm Z 抖动），",
+            "0.08 s 相位超前边转边导航 + RM2026 9 路电控（全国16/32强）。",
+            ["ROS 2 Humble", "Mid-360", "Spin-Nav", "STM32F407"],
         ),
         (
             "card-gazebo",
@@ -226,11 +226,11 @@ for dark in (False, True):
         (
             "card-community",
             "nav",
-            "04 / SIM & REAL CAR · 76 UNIT TESTS",
-            "智慧社区巡检（省赛仿真 & 国赛实车）",
-            "省赛 Gazebo 十点巡检获一等奖；国赛实车实现站点调度、",
-            "红外热点检测、停车区双视角去重与原图位姿离线重放。",
-            ["ROS Noetic", "MO-ASSEMBOTS-X", "红外/视觉", "19+57 Tests"],
+            "04 / NATIONAL 2ND · PROVINCIAL 1ST · 76 TESTS",
+            "智慧社区巡检（国赛实车 & 省赛仿真）",
+            "AIC 智慧社区全国二等奖 / 省赛一等奖；MO-ASSEMBOTS-X 实车",
+            "站点调度、红外热点、双视角去重与原图位姿回放，19+57 单测。",
+            ["ROS Noetic", "全国二等奖", "红外/视觉", "19+57 Tests"],
         ),
     ]
 
@@ -261,7 +261,7 @@ for dark in (False, True):
     # 3. Compact 3-Column Tech Stack Strip (1200 x 190)
     stack_cols = [
         ("01 // EMBEDDED & RTOS", "嵌入式底层与固件", "C / C++ · STM32F1/F4（寄存器 & HAL）· FreeRTOS", "CAN · UART/DMA · SPI/I²C · Bootloader IAP · 三通道 OTA"),
-        ("02 // CONTROL & ROBOTICS", "整车电控与机器人软件", "串级 PID · Yaw 前馈 · 旋转优先分配 · BMI088/EKF", "ROS / ROS2 · Point-LIO · small_gicp · Nav2 · 红外/视觉"),
+        ("02 // CONTROL & ROBOTICS", "整车电控与机器人软件", "串级 PID · Yaw 前馈 · 0.08 s 相位超前小陀螺解耦", "ROS / ROS 2 · Mid-360 · Point-LIO · small_gicp · Nav2"),
         ("03 // BUILD & VERIFICATION", "构建、调试与验证体系", "Linux · Git · CMake / Ninja · PlatformIO · Docker", "DAP-Link · OpenOCD / GDB · VOFA+ · 主机与离线回归测试"),
     ]
     stack_els = [

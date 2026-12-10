@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="590" height="216" viewBox="0 0 590 216" role="img" aria-labelledby="title desc">
-<title id="title">RM2026 步兵 &amp; RM2027 哨兵</title>
-<desc id="desc">独立完成 9 路电机整车电控（全国16强/32强），现推进 ROS2 自瞄、Point-LIO 定位与 Nav2 全向导航。</desc>
+<title id="title">RM2027 哨兵实车 &amp; RM2026 步兵</title>
+<desc id="desc">15.9 kg 倒装 Mid-360 实机定位（5–6 cm 首锁 / 3.1 cm Z 抖动），0.08 s 相位超前边转边导航 + RM2026 9 路电控（全国16/32强）。</desc>
 <defs>
 <linearGradient id="top_card-rm" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.85"/><stop offset="100%" stop-color="#4f46e5" stop-opacity="0.2"/></linearGradient>
 </defs>
 <rect x="1" y="1" width="588" height="214" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
 <rect x="24" y="1" width="140" height="2.5" rx="1" fill="url(#top_card-rm)"/>
-<text x="26" y="36" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">01 / ROBOMASTER · FULL-VEHICLE</text>
+<text x="26" y="36" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">01 / ROBOMASTER · REAL ROBOT 3D SPIN-NAV</text>
 <g transform="translate(536 22)" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="18" height="14" rx="4"/><path d="M14 2v5M2 14h3M23 14h3M9.5 14h.01M18.5 14h.01M10 18h8"/></g>
-<text x="26" y="74" fill="#0f172a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">RM2026 步兵 &amp; RM2027 哨兵</text>
-<text x="26" y="108" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400">独立完成 9 路电机整车电控（全国16强/32强），</text>
-<text x="26" y="132" fill="#64748b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400">现推进 ROS2 自瞄、Point-LIO 定位与 Nav2 全向导航。</text>
+<text x="26" y="74" fill="#0f172a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">RM2027 哨兵实车 &amp; RM2026 步兵</text>
+<text x="26" y="108" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400">15.9 kg 倒装 Mid-360 实机定位（5–6 cm 首锁 / 3.1 cm Z 抖动），</text>
+<text x="26" y="132" fill="#64748b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400">0.08 s 相位超前边转边导航 + RM2026 9 路电控（全国16/32强）。</text>
 <path d="M26 156H564" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="26" y="172" width="94" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="73.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">STM32F407</text>
-<rect x="128" y="172" width="86" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="171.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">FreeRTOS</text>
-<rect x="222" y="172" width="60" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="252.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">CAN</text>
-<rect x="290" y="172" width="109" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="344.5" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">ROS2 / Nav2</text>
+<rect x="26" y="172" width="117" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="84.5" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">ROS 2 Humble</text>
+<rect x="151" y="172" width="78" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="190.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">Mid-360</text>
+<rect x="237" y="172" width="86" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="280.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">Spin-Nav</text>
+<rect x="331" y="172" width="94" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="378.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">STM32F407</text>
 <text x="564" y="188" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="end">↗</text>
 </svg>
