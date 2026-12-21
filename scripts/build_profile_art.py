@@ -74,10 +74,10 @@ def card_icon(kind, x, y):
 
 def pill(x, y, label, bg="pill_bg", stroke="line", fg="muted"):
     units = sum(1.65 if ord(ch) > 127 else 1.0 for ch in label)
-    w = max(60, int(units * 7.8 + 24))
+    w = max(60, int(units * 8.2 + 24))
     return w, (
         f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="6" fill="{palette[bg]}" stroke="{palette[stroke]}"/>'
-        + text(x + w / 2, y + 16, label, 11, fg, 500, MONO, anchor="middle")
+        + text(x + w / 2, y + 16, label, 13, fg, 500, MONO, anchor="middle")
     )
 
 
@@ -121,7 +121,7 @@ for dark in (False, True):
         }
     )
 
-    # 1. Hero Banner (1200 x 380)
+    # 1. Profile header (1200 x 236)
     hero_defs = [
         f'<pattern id="dots{suffix}" width="24" height="24" patternUnits="userSpaceOnUse">'
         f'<circle cx="2" cy="2" r="1" fill="{palette["dot"]}" opacity="{0.55 if dark else 0.45}"/></pattern>',
@@ -134,103 +134,57 @@ for dark in (False, True):
         f'<stop offset="100%" stop-color="{palette["accent2"]}"/></linearGradient>',
     ]
     hero = [
-        f'<rect x="1" y="1" width="1198" height="378" rx="18" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
-        f'<rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#dots{suffix})"/>',
-        f'<rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#glow{suffix})"/>',
-        f'<rect x="44" y="34" width="372" height="28" rx="14" fill="{palette["green_bg"]}" stroke="{palette["green_line"]}"/>',
-        f'<circle cx="62" cy="48" r="4" fill="{palette["green"]}"/>',
-        text(76, 52, "OPEN TO INTERNSHIP · EMBEDDED & ROBOTICS", 11.5, "green", 600, MONO, 0.6),
-        text(44, 134, "施震", 64, "fg", 700, SANS, -1),
-        text(184, 132, "/ czself", 28, "muted", 400, MONO, -0.5),
-        f'<rect x="44" y="152" width="52" height="3" rx="1.5" fill="url(#accentBar{suffix})"/>',
-        text(44, 192, "从 STM32 底层固件，到整车实时控制与自主导航。", 22, "fg_soft", 500),
-        text(44, 224, "豫章师范学院 · 软件工程（2029届）· 机器人社团创始人 · 68 讲 STM32 双轨课程作者", 14.5, "muted", 400),
-        # Right side mini architecture layers card
-        f'<rect x="748" y="34" width="408" height="206" rx="12" fill="{palette["inset"]}" stroke="{palette["line_strong"]}"/>',
-        text(768, 59, "FULL-STACK ARCHITECTURE", 10.5, "accent", 600, MONO, 1.1),
-        text(1136, 59, "VERIFIED", 10, "green", 600, MONO, 0.8, anchor="end"),
-        line(748, 72, 1156, 72, "line"),
+        f'<rect x="1" y="1" width="1198" height="234" rx="18" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
+        f'<rect x="1" y="1" width="1198" height="234" rx="18" fill="url(#dots{suffix})"/>',
+        f'<rect x="1" y="1" width="1198" height="234" rx="18" fill="url(#glow{suffix})"/>',
+        f'<rect x="42" y="30" width="234" height="32" rx="16" fill="{palette["green_bg"]}" stroke="{palette["green_line"]}"/>',
+        f'<circle cx="63" cy="46" r="5" fill="{palette["green"]}"/>',
+        text(80, 51, "OPEN TO INTERNSHIPS", 14, "green", 600, MONO, .75),
+        text(42, 134, "施震", 58, "fg", 700),
+        text(186, 130, "嵌入式软件与机器人电控", 36, "fg", 650),
+        f'<rect x="44" y="155" width="68" height="4" rx="2" fill="url(#accentBar{suffix})"/>',
+        text(44, 198, "豫章师范学院 · 软件工程 2029 届 · 机器人社团创始人", 21, "fg_soft", 450),
+        f'<rect x="736" y="28" width="424" height="180" rx="14" fill="{palette["inset"]}" stroke="{palette["line_strong"]}"/>',
+        text(762, 68, "ROBOMASTER  /  2026", 16, "accent", 600, MONO, 1.2),
+        text(762, 121, "步兵整车电控 · 9 路电机", 30, "fg", 700),
+        text(762, 168, "1v1 全国 16 强  ·  3v3 全国 32 强", 21, "fg_soft", 500),
     ]
-    layers = [
-        ("L4 · AUTONOMY", "Mid-360 · Point-LIO · 边转边导航 · 红外视觉"),
-        ("L3 · LINK", "UART / DMA · CRC16 · 原图位姿异步留存"),
-        ("L2 · CONTROL", "STM32F407 · FreeRTOS · CAN 9 路电机"),
-        ("L1 · FIRMWARE", "寄存器/HAL 双轨 · Bootloader · 3 通道 OTA"),
-    ]
-    for i, (tag, desc_txt) in enumerate(layers):
-        ly = 84 + i * 37
-        hero.extend([
-            f'<rect x="764" y="{ly}" width="376" height="30" rx="6" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
-            f'<rect x="764" y="{ly + 5}" width="2.5" height="20" rx="1" fill="{palette["accent"]}"/>',
-            text(776, ly + 19, tag, 10, "accent", 600, MONO, 0.5),
-            text(886, ly + 19, desc_txt, 11.5, "fg_soft", 500),
-        ])
-
-    # Bottom 4 metrics bar
-    hero.append(line(44, 266, 1156, 266, "line"))
-    metrics = [
-        ("RM2027 · REAL ROBOT", "5–6 cm · 3.4 rad/s", "15.9 kg 实车 3D 首锁与边转边导航"),
-        ("ROBOMASTER & AIC", "全国 16 强 · 国二", "RM 1v1/3v3 + 智慧社区全国二等"),
-        ("OPEN SOURCE", "Gazebo PR #4162", "上游 main 已合并 · 提速 5%–7%"),
-        ("FIRMWARE & OTA", "68 讲 STM32 双轨", "Bootloader IAP · 三通道 OTA"),
-    ]
-    for idx, (eyebrow, big, sub) in enumerate(metrics):
-        mx = 44 + idx * 284
-        if idx > 0:
-            hero.append(line(mx - 22, 286, mx - 22, 354, "line"))
-        hero.extend([
-            text(mx, 296, eyebrow, 10.5, "muted", 600, MONO, 1.0),
-            text(mx, 326, big, 21, "fg", 700),
-            text(mx, 350, sub, 13, "muted", 400),
-        ])
-
     save(
-        "profile-hero",
-        1200,
-        380,
-        "施震 (czself) · 嵌入式与机器人电控",
-        "RM2027 哨兵实车 3D 定位与边转边导航、RM2026 步兵 9 路电机电控（全国16/32强）、Gazebo Sim PR #4162 上游合并、智慧社区全国二等奖与 68 讲 STM32 双轨课程。",
-        hero_defs,
-        hero,
+        "profile-hero", 1200, 236,
+        "施震 · 嵌入式软件与机器人电控",
+        "豫章师范学院软件工程 2029 届。RoboMaster 步兵 9 路电机电控，1v1 全国 16 强、3v3 全国 32 强。",
+        hero_defs, hero,
     )
 
-    # 2. Four Flagship Project Cards (590 x 216 each -> crisp 2x2 grid)
+    # Featured projects, linked to the source repositories in README.md.
     project_cards = [
         (
-            "card-rm",
-            "robot",
-            "01 / ROBOMASTER · REAL ROBOT 3D SPIN-NAV",
-            "RM2027 哨兵实车 & RM2026 步兵",
-            "15.9 kg 倒装 Mid-360 实机定位（5–6 cm 首锁 / 3.1 cm Z 抖动），",
-            "0.08 s 相位超前边转边导航 + RM2026 9 路电控（全国16/32强）。",
-            ["ROS 2 Humble", "Mid-360", "Spin-Nav", "STM32F407"],
+            "card-rm", "robot", "01   /   ROBOMASTER  ·  SENTRY",
+            "RM2027 哨兵 · 边转边导航",
+            "倒装 Mid-360 配合 ROS 2 定位，底盘自旋时跟踪路径。",
+            "15.9 kg 哨兵首次定位误差中位数约 5–6 cm。",
+            ["STM32F407", "FreeRTOS", "Point-LIO", "Nav2"],
         ),
         (
-            "card-gazebo",
-            "pr",
-            "02 / UPSTREAM OPEN SOURCE · MERGED",
-            "Gazebo Sim · PR #4162 构建优化",
-            "引入 CMake PIC OBJECT library 复用 8 个系统编译产物，",
-            "38 单测 / 43 集成通过，维护者实测构建耗时降 5%–7%。",
-            ["C++", "CMake", "PIC Object Lib", "Merged"],
+            "card-stm32", "chip", "02   /   STM32  ·  FIRMWARE",
+            "68 讲 STM32 寄存器与 HAL 对照",
+            "逐课对照两套实现，从 GPIO 到 FreeRTOS 采样任务。",
+            "同一套 Bootloader 支持 UART、CAN、LoRa 三通道升级。",
+            ["STM32F103", "DMA", "FreeRTOS", "OTA"],
         ),
         (
-            "card-stm32",
-            "chip",
-            "03 / FIRMWARE & BOOTLOADER · 68 LESSONS",
-            "STM32 寄存器/HAL 双轨课程 & OTA",
-            "独立编写并实操验证 68 讲社团培训课程，覆盖外设、",
-            "FreeRTOS、Bootloader IAP（VTOR/MSP）与三通道 OTA。",
-            ["STM32F103", "REG + HAL", "Bootloader", "UART/CAN/LoRa"],
+            "card-community", "nav", "03   /   AIC  ·  MOBILE ROBOTICS",
+            "智慧社区巡检 · 全国二等奖",
+            "省赛在 Gazebo 完成十点巡检，获省赛一等奖。",
+            "实车双视角去重、检测红外热点，保留原图和位姿。",
+            ["ROS Noetic", "Python", "OpenCV", "76 项离线测试"],
         ),
         (
-            "card-community",
-            "nav",
-            "04 / NATIONAL 2ND · PROVINCIAL 1ST · 76 TESTS",
-            "智慧社区巡检（国赛实车 & 省赛仿真）",
-            "AIC 智慧社区全国二等奖 / 省赛一等奖；MO-ASSEMBOTS-X 实车",
-            "站点调度、红外热点、双视角去重与原图位姿回放，19+57 单测。",
-            ["ROS Noetic", "全国二等奖", "红外/视觉", "19+57 Tests"],
+            "card-heavy", "robot", "04   /   ROBOMASTER  ·  CHASSIS",
+            "RM2027 重装 · 八电机底盘",
+            "四个麦轮、两条履带与两条后腿协同，逐轴跟踪反馈。",
+            "四轮完成低速实测，三种台阶高度已做离线仿真。",
+            ["STM32F407", "CAN", "串级控制", "四连杆"],
         ),
     ]
 
@@ -243,11 +197,11 @@ for dark in (False, True):
         els = [
             f'<rect x="1" y="1" width="588" height="214" rx="14" fill="{palette["panel"]}" stroke="{palette["line"]}"/>',
             f'<rect x="24" y="1" width="140" height="2.5" rx="1" fill="url(#top_{name}{suffix})"/>',
-            text(26, 36, eyebrow, 10.5, "accent", 600, MONO, 0.9),
+            text(26, 36, eyebrow, 13, "accent", 600, MONO, 0.9),
             card_icon(kind, 536, 22),
-            text(26, 74, title, 22, "fg", 700),
-            text(26, 108, line1, 14, "fg_soft", 400),
-            text(26, 132, line2, 14, "muted", 400),
+            text(26, 74, title, 25, "fg", 700),
+            text(26, 108, line1, 18.5, "fg_soft", 400),
+            text(26, 132, line2, 18.5, "muted", 400),
             line(26, 156, 564, 156, "line"),
         ]
         px = 26
@@ -261,7 +215,7 @@ for dark in (False, True):
     # 3. Compact 3-Column Tech Stack Strip (1200 x 190)
     stack_cols = [
         ("01 // EMBEDDED & RTOS", "嵌入式底层与固件", "C / C++ · STM32F1/F4（寄存器 & HAL）· FreeRTOS", "CAN · UART/DMA · SPI/I²C · Bootloader IAP · 三通道 OTA"),
-        ("02 // CONTROL & ROBOTICS", "整车电控与机器人软件", "串级 PID · Yaw 前馈 · 0.08 s 相位超前小陀螺解耦", "ROS / ROS 2 · Mid-360 · Point-LIO · small_gicp · Nav2"),
+        ("02 // CONTROL & ROBOTICS", "整车电控与机器人软件", "串级 PID · Yaw 前馈 · 旋转底盘运动解耦", "ROS / ROS 2 · Mid-360 · Point-LIO · small_gicp · Nav2"),
         ("03 // BUILD & VERIFICATION", "构建、调试与验证体系", "Linux · Git · CMake / Ninja · PlatformIO · Docker", "DAP-Link · OpenOCD / GDB · VOFA+ · 主机与离线回归测试"),
     ]
     stack_els = [

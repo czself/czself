@@ -1,120 +1,104 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-hero-dark.svg" />
-  <img src="./assets/profile-hero.svg" width="100%" alt="施震 (czself) · 嵌入式软件与机器人电控：RM2027 哨兵实车 3D 定位与边转边导航、RM2026 步兵 9 路电机电控（全国16强/32强）、Gazebo Sim PR #4162 上游合并、智慧社区全国二等奖与 68 讲 STM32 双轨课程。" />
+  <img src="./assets/profile-hero.svg" width="100%" alt="施震 · 嵌入式软件与机器人电控。豫章师范学院软件工程 2029 届，机器人社团创始人。RoboMaster 步兵整车电控，1v1 全国 16 强、3v3 全国 32 强。" />
 </picture>
 
 <p align="center">
-  <samp>
-    <a href="https://czself.github.io/resume/#/resume"><b>在线简历 ↗</b></a>　·　
-    <a href="https://czself.github.io/resume/"><b>作品集网站 ↗</b></a>　·　
-    <a href="#核心项目">01 核心项目</a>　·　
-    <a href="#技术栈">02 技术栈</a>　·　
-    <a href="#架构与验证">03 架构与验证</a>
-  </samp>
+  <a href="https://czself.github.io/resume/#/resume"><b>一页简历</b></a> ·
+  <a href="https://czself.github.io/resume/#/resume/full">完整简历</a> ·
+  <a href="https://czself.github.io/resume/">作品集</a> ·
+  <a href="https://czself.github.io/resume/#/evidence">测试记录</a>
 </p>
 
-## 核心项目
+我用 C/C++ 和 FreeRTOS 控制步兵的 9 路电机，也用 ROS 2 让哨兵在底盘自旋时跟踪路径。我把社团培训中的实验整理成了 68 讲 STM32 课程。**正在寻找嵌入式软件或机器人电控实习，可立即到岗，城市不限。**
+
+## 代表项目
 
 <p align="center">
   <a href="https://github.com/czself/rm2027-sentry">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-rm-dark.svg" />
-      <img src="./assets/card-rm.svg" width="49%" alt="RM2027 哨兵实车 & RM2026 步兵：15.9 kg 倒装 Mid-360 实机 3D 定位（5–6 cm 首锁）与 0.08 s 相位超前边转边导航，及 RM2026 9 路电机整车电控（全国16强/32强）。" />
+      <img src="./assets/card-rm.svg" width="404" alt="RM2027 哨兵。15.9 kg 实车三维定位，首次定位误差中位数约 5–6 cm，底盘自旋时跟踪路径。" />
     </picture>
   </a>
-  &nbsp;
-  <a href="https://github.com/gazebosim/gz-sim/pull/4162">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-gazebo-dark.svg" />
-      <img src="./assets/card-gazebo.svg" width="49%" alt="Gazebo Sim PR #4162：CMake PIC 对象库复用 8 个系统编译产物，已合入上游 main，构建提速 5%–7%。" />
-    </picture>
-  </a>
-</p>
-
-<p align="center">
   <a href="https://github.com/czself/stm_regis_hal">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-stm32-dark.svg" />
-      <img src="./assets/card-stm32.svg" width="49%" alt="STM32 寄存器/HAL 双轨课程 & OTA：68 讲社团培训教材，涵盖 FreeRTOS、Bootloader IAP 与 UART/CAN/LoRa 三通道 OTA。" />
+      <img src="./assets/card-stm32.svg" width="404" alt="68 讲 STM32 寄存器与 HAL 对照实验，从 GPIO、FreeRTOS 到三通道固件升级。" />
     </picture>
   </a>
-  &nbsp;
   <a href="https://github.com/czself/smart-community">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-community-dark.svg" />
-      <img src="./assets/card-community.svg" width="49%" alt="智慧社区巡检（国赛实车 & 省赛仿真）：AIC 全国二等奖 / 省赛一等奖，MO-ASSEMBOTS-X 实车红外与视觉系统，通过 19+57 项离线单测。" />
+      <img src="./assets/card-community.svg" width="404" alt="AIC 智慧社区巡检。省赛一等奖、全国二等奖，实车双视角去重、红外检测和离线回放。" />
+    </picture>
+  </a>
+  <a href="https://github.com/czself/RM2027-Heavy">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-heavy-dark.svg" />
+      <img src="./assets/card-heavy.svg" width="404" alt="RM2027 重装八电机底盘。实车验证四轮低速运动，离线仿真三档台阶。" />
     </picture>
   </a>
 </p>
 
-## 技术栈
+## 已合并的开源贡献
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-strip-dark.svg" />
-  <img src="./assets/stack-strip.svg" width="100%" alt="技术栈总览：嵌入式底层与固件、整车电控与机器人软件、构建调试与验证体系。" />
-</picture>
+- **[Nanopb #1259](https://github.com/nanopb/nanopb/pull/1259) · 嵌入式 C**　修复 `pb_walk()` 在嵌套遍历失败后没有恢复调用方状态的问题。出错时按入口深度退栈，回归测试验证调用方可复用原状态重试。[查看修复和回归测试](https://github.com/nanopb/nanopb/pull/1259/files)
+- **[Gazebo Sim #4162](https://github.com/gazebosim/gz-sim/pull/4162) · CMake**　让 8 个系统的插件和单元测试共享目标文件，同一份实现从编译两次减为一次。通过 38 项单测和 43 项集成测试。[维护者在自己的机器上测得构建耗时降低 5% 至 7%](https://github.com/gazebosim/gz-sim/pull/4162#pullrequestreview-5763803785)。
 
-## 架构与验证
+## 从源码看实现
 
 <details>
-<summary><b>01 · RM2027 哨兵实车 3D 边转边导航 & RM2026 步兵电控源码入口</b>（Mid-360 · Point-LIO · Spin-Nav · FreeRTOS · CAN）</summary>
+<summary><b>01 · RoboMaster 哨兵与步兵</b>　从三维重定位到车轮控制</summary>
 
-<br>
+- **哨兵定位。** 在 15.9 kg 实车上倒装 Livox Mid-360，使用 Point-LIO 和 small_gicp 做三维定位。[全局初始化](https://github.com/czself/rm2027-sentry/blob/main/nav2027_real/tools/auto_init_pose_3d.py)先做二维墙体匹配，再做三维 KD-Tree 校验。在实扫场地图上，首次定位误差中位数约为 5–6 cm。
+- **边转边走。** [速度合成节点](https://github.com/czself/rm2027-sentry/blob/main/nav2027_real/tools/spin_cmd_mixer.py)处理 Nav2 平移速度与底盘自旋角速度，[STM32F407 固件](https://github.com/czself/rm2027-sentry/tree/main/c-board/applications/robot/chassis)把指令分配到四个全向轮。[团队仿真仓库](https://github.com/totrytakeoff/RM2027)
+- **步兵电控。** 在团队 FreeRTOS 框架下完成 [全向底盘](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/chassis)、[双轴云台](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/gimbal)和[发射机构](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/shoot)的控制应用，通过 CAN 控制 9 路电机，并处理[指令过期和反馈超时](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/command)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/control-loop-dark.svg" />
-  <img src="./assets/control-loop.svg" width="100%" alt="步兵控制链路：遥控输入到机器人行为，再到 PID 与 CAN 电机执行；编码器和 IMU 反馈进入闭环。" />
+  <img src="./assets/control-loop.svg" width="100%" alt="步兵控制回路。遥控指令经过行为和电机控制，编码器与 IMU 将反馈送回闭环。" />
 </picture>
 
-| 模块 | 核心实现与源码 |
-| :--- | :--- |
-| **全向底盘** | 四轮全向逆解、云台/车体系转换、小陀螺旋转优先轮速分配 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/chassis) |
-| **双轴云台** | BMI088 / EKF + 双 GM6020 串级 PID、基座转速估计与 Yaw 电流前馈、Pitch 软限位 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/gimbal) |
-| **发射机构** | 摩擦轮双阈值就绪门控、单发请求锁存、连发堵转限时反转重试与失败锁止 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/shoot) |
-| **系统安全** | FreeRTOS 姿态快照与命令邮箱、命令租约、反馈超时与遥控失联保护 · [源码](https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/applications/infantry/command) |
-| **哨兵 3D 定位** | 15.9 kg 倒装 Mid-360 实车部署 `Point-LIO → odom_base_bridge → cloud_to_odom → small_gicp`；去噪先验图回环 Z 抖动 **3.1 cm**；自研 `auto_init_pose_3d.py`（2D 墙体相关 + 3D KD-Tree），实测首锁中位误差 **~5–6 cm** · [实车仓库](https://github.com/czself/rm2027-sentry) |
-| **边转边导航** | `PB OmniPID → spin_cmd_mixer → velocity_smoother → collision_monitor → /cmd_vel`；行进 **3.4 rad/s** 叠加 **0.08 s 相位超前解耦**消除画弧/螺旋；到点在 `/nav_active && /gicp_healthy` 门控下切换 **5.5 rad/s** 原地驻守；实时 `/scan` 切片（0.12–1.20 m）检出 20 cm 高地边缘与四层防撞阻尼 · [导航包](https://github.com/czself/rm2027-sentry/tree/main/nav2027_real) |
-| **自瞄与电控** | C-Board（STM32F407 / FreeRTOS）100 W 功率友好解耦 + 海康相机自瞄 UART/DMA & CRC16 通信链路 · [下位机](https://github.com/czself/rm2027-sentry/tree/main/c-board) · [仿真基线](https://github.com/totrytakeoff/RM2027) |
+</details>
+
+<details>
+<summary><b>02 · STM32F103 实验课</b>　从同一个 GPIO 实验到三通道固件升级</summary>
+
+我为机器人社团编写了 [68 讲中文实验课](https://github.com/czself/stm_regis_hal)。每讲都能对照 `reg/` 和 `hal/` 两个工程，检查同一外设的寄存器配置和 HAL 调用。
+
+- [第 60 讲](https://github.com/czself/stm_regis_hal/tree/main/stm32_full/60_freertos_adc_dma)用 DMA 半满和全满中断通知 FreeRTOS 任务，再由任务处理 ADC 采样值。
+- [第 63 讲](https://github.com/czself/stm_regis_hal/tree/main/stm32_full/63_bootloader_iap)拆解 Flash 分区、VTOR 重映射和 MSP 跳转。[第 67 讲](https://github.com/czself/stm_regis_hal/tree/main/stm32_full/67_multichannel_ota)在同一个 Bootloader 中处理 UART、CAN 与 LoRa 的升级数据。
 
 </details>
 
 <details>
-<summary><b>02 · STM32 68 讲双轨课程 & Bootloader / 三通道 OTA</b>（社团培训实战验证）</summary>
+<summary><b>03 · AIC 智慧社区巡检</b>　如何减少双视角重复计数</summary>
 
-<br>
+省赛在 [Gazebo 仿真](https://github.com/czself/smart-community/tree/main/sim)中完成十点巡检，获省赛一等奖。国赛使用 MO-ASSEMBOTS-X 实车，获全国二等奖。
 
-- **寄存器 + HAL 双轨对照**：编号 `00–67` 共 68 讲完整中文讲义与可编译工程，全部技术栈经实验验证并用于机器人社团日常授课。
-- **FreeRTOS 深度实践**：任务调度、队列、信号量、优先级继承互斥量、事件组、任务通知、heap 内存管理、Tickless 低功耗及 ADC+DMA 任务化。
-- **Bootloader IAP 与多通道 OTA**：[63 讲 Bootloader](https://github.com/czself/stm_regis_hal/tree/main/stm32_full/63_bootloader_iap)（Flash 分区、VTOR 重映射、MSP 跳转）、[64 讲串口 OTA](https://github.com/czself/stm_regis_hal/tree/main/stm32_full/64_uart_ota)（CRC16/CRC32 与 Python 上位机）、[67 讲三通道 OTA](https://github.com/czself/stm_regis_hal/tree/main/stm32_full/67_multichannel_ota)（UART / CAN / LoRa 分片重组）。
+两个视角可能拍到同一辆车。[停车区识别](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/bikes.py)按方位合并重复目标，另用[红外图像](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/thermal.py)定位热异常。练习时[异步保存原图和位姿](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/raw_frames.py)，方便离线复查。首次公开版本通过 19 项仿真逻辑测试和 57 项实车源码离线测试。
 
 </details>
 
 <details>
-<summary><b>03 · 智慧社区巡检（全国二等奖 / 省赛一等奖 · 仿真 & MO-ASSEMBOTS-X 实车）</b></summary>
+<summary><b>04 · RoboMaster 重装底盘</b>　如何对照八台电机的目标与反馈</summary>
 
-<br>
+四个麦轮、两条前履带和两条后腿共用一块 C 板。根据[四连杆几何](https://github.com/czself/RM2027-Heavy/blob/main/YZ_Chassis/yz_geometry.c)和[逐轴串级控制](https://github.com/czself/RM2027-Heavy/blob/main/YZ_Chassis/yz_cascade.c)计算运动目标，使用[对照工具](https://github.com/czself/RM2027-Heavy/blob/main/review/precision.md)复核每台电机的角度与速度。
 
-- **省赛仿真（省赛一等奖）**：ROS Noetic + Gazebo Classic，集成 GMapping / AMCL / Navfn、C++ `ForwardPathFollower` 与速度门控（白线禁行、绿灯放行），打通 Py3.8 ROS 与 Py3.12 PaddleOCR / YOLO 跨环境接口。
-- **国赛实车（全国二等奖 · MO-ASSEMBOTS-X）**：站点导航调度、用时预算与裁判上报；实现 [亮灯饱和中心判据](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/light_white.py)、[停车区双视角按方位去重](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/bikes.py)、[红外逐层热点检测](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/vision/thermal.py) 及 [原图位姿异步留存重放](https://github.com/czself/smart-community/blob/main/car/sc/finals_ws/src/sc_finals/src/sc_finals/raw_frames.py)。
-- **离线验证**：通过 **19 项省赛仿真测试** 与 **57 项国赛实车源码测试**。
+实车完成八电机静态联检和四轮低速短测。100、150、200 mm 三档上阶结果来自离线仿真，带载上阶仍待实车验收。
 
 </details>
 
-## 更多仓库
+## 其他作品
 
-| 仓库 | 方向与亮点 |
-| :--- | :--- |
-| [czself/gimbal](https://github.com/czself/gimbal) | STM32F407 + BMI088 + 双 GM6020 云台，Mahony AHRS、串级 PID、CAN 与 VOFA+ 调试日志 |
-| [czself/fly](https://github.com/czself/fly) | STM32F103 四旋翼飞控工程：HAL、ToF 与光流、无线链路测试 |
-| [czself/TinyVim-IDE](https://github.com/czself/TinyVim-IDE) | Rust 轻量终端 IDE（Ratatui / Crossterm），支持 C/C++ 编译运行与多平台 CI 发布 |
-| [czself/robot_web_team](https://github.com/czself/robot_web_team) | YZ Control 战队官网与队员门户（Next.js / React / TypeScript） |
+| 项目 | 可以直接查看的实现 |
+| --- | --- |
+| [双轴云台](https://github.com/czself/gimbal) | BMI088 姿态解算、GM6020 串级 PID，以及 CAN 反馈 ID 和 Yaw 漂移的[调试记录](https://github.com/czself/gimbal/blob/main/DEBUG_LOG.md) |
+| [Forma + F3D](https://github.com/czself/forma-f3d) | 在 Linux 上测量 STEP 孔位，把安装坐标导出到 URDF，关联器件手册与离线日志 |
+| [F22 飞控](https://github.com/czself/fly) | IMU、光流、ToF 与无线任务输入，附 7 课示例。公开版本采用虚拟混控，关闭电机输出 |
+| [TinyVim](https://github.com/czself/TinyVim-IDE) | Rust 终端 IDE，支持 C/C++ 编译、Python 检查和真实终端交互 |
+| [YZ Control 队员门户](https://github.com/czself/robot_web_team) | Next.js 战队官网，处理招新、留言审核与角色权限 |
+| [课程设计](https://github.com/czself/my-projects) | CSV 上的 SQL 子集实现、Qt 网络客户端与 Python 断点调试 |
 
----
-
-<p align="center">
-  <samp>
-    <b>求职意向</b>：嵌入式软件 / 机器人电控实习（可立即到岗 · 城市不限）<br>
-    <b>荣誉资质</b>：RoboMaster 1v1 全国16强 · 3v3 全国32强 · AIC 智慧社区全国二等奖（省赛一等奖）· 全国计算机等级考试二级<br>
-    <a href="mailto:3421798408sz@gmail.com">3421798408sz@gmail.com</a>　·　<a href="https://czself.github.io/resume/">作品集网站 ↗</a>　·　<a href="https://gitee.com/sz___sz">Gitee ↗</a>
-  </samp>
-</p>
+[作品集源码](https://github.com/czself/resume) · [Gitee](https://gitee.com/sz___sz) · [邮件联系](mailto:3421798408sz@gmail.com)
