@@ -1,20 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="590" height="216" viewBox="0 0 590 216" role="img" aria-labelledby="title desc">
-<title id="title">智慧社区巡检 · 全国二等奖</title>
-<desc id="desc">省赛在 Gazebo 完成十点巡检，获省赛一等奖。实车双视角去重、检测红外热点，保留原图和位姿。</desc>
-<defs>
-<linearGradient id="top_card-community" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.85"/><stop offset="100%" stop-color="#4f46e5" stop-opacity="0.2"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="588" height="214" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-<rect x="24" y="1" width="140" height="2.5" rx="1" fill="url(#top_card-community)"/>
-<text x="26" y="36" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" letter-spacing="0.9">03   /   AIC  ·  MOBILE ROBOTICS</text>
-<g transform="translate(536 22)" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22L12 14l6 4 6-13"/><path d="M19 5h5v5"/><circle cx="4" cy="22" r="2.2"/><circle cx="12" cy="14" r="2"/><circle cx="18" cy="18" r="2"/></g>
-<text x="26" y="74" fill="#0f172a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="700">智慧社区巡检 · 全国二等奖</text>
-<text x="26" y="108" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5" font-weight="400">省赛在 Gazebo 完成十点巡检，获省赛一等奖。</text>
-<text x="26" y="132" fill="#64748b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5" font-weight="400">实车双视角去重、检测红外热点，保留原图和位姿。</text>
-<path d="M26 156H564" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="26" y="172" width="106" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="79.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="500" text-anchor="middle">ROS Noetic</text>
-<rect x="140" y="172" width="73" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="176.5" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="500" text-anchor="middle">Python</text>
-<rect x="221" y="172" width="73" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="257.5" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="500" text-anchor="middle">OpenCV</text>
-<rect x="302" y="172" width="116" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0"/><text x="360.0" y="188" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="500" text-anchor="middle">76 项离线测试</text>
-<text x="564" y="188" fill="#0284c7" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="end">↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="204" viewBox="0 0 590 204" role="img" aria-labelledby="title desc">
+<title id="title">AIC 智慧社区巡检（实车 &amp; 仿真）</title>
+<desc id="desc">省赛 Gazebo 十点巡检获一等奖；国赛 MO-ASSEMBOTS-X实车落地红外热点、双视角去重与原图重放，76 项单测。</desc>
+<rect x="1" y="1" width="588" height="202" rx="14" fill="#ffffff" stroke="#e4e8ef"/>
+<text x="26" y="36" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">05 / SIM &amp; REAL CAR</text>
+<rect x="411" y="20" width="153" height="24" rx="12" fill="#edf4fb"/><text x="487.5" y="36" fill="#0f4c81" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" text-anchor="middle">全国二等奖 · 省赛一等</text>
+<text x="26" y="74" fill="#0f172a" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20.5" font-weight="700" letter-spacing="-0.2">AIC 智慧社区巡检（实车 &amp; 仿真）</text>
+<text x="26" y="106" fill="#334155" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="400">省赛 Gazebo 十点巡检获一等奖；国赛 MO-ASSEMBOTS-X</text>
+<text x="26" y="129" fill="#64748b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="400">实车落地红外热点、双视角去重与原图重放，76 项单测。</text>
+<path d="M26 149H564" stroke="#e4e8ef" stroke-width="1"/>
+<rect x="26" y="163" width="94" height="24" rx="6" fill="#f1f4f8"/><text x="73.0" y="179.32" fill="#334155" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">ROS Noetic</text>
+<rect x="127" y="163" width="92" height="24" rx="6" fill="#f1f4f8"/><text x="173.0" y="179.32" fill="#334155" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">红外 / 视觉</text>
+<rect x="226" y="163" width="70" height="24" rx="6" fill="#f1f4f8"/><text x="261.0" y="179.32" fill="#334155" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">离线重放</text>
+<rect x="303" y="163" width="90" height="24" rx="6" fill="#f1f4f8"/><text x="348.0" y="179.32" fill="#334155" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" text-anchor="middle">19+57 单测</text>
+<text x="564" y="179" fill="#0f4c81" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="end">↗</text>
 </svg>

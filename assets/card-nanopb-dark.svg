@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="154" viewBox="0 0 590 154" role="img" aria-labelledby="title desc">
+<title id="title">Nanopb · 嵌入式 C 嵌套遍历状态修复</title>
+<desc id="desc">修复 pb_walk() 失败后字段迭代器与栈帧未恢复问题，按入口深度退栈且不改公开结构体；预检 max_depth 并通过禁用动态内存/递归全量单测。</desc>
+<rect x="1" y="1" width="588" height="152" rx="14" fill="#111827" stroke="#1f2b3f"/>
+<rect x="24" y="20" width="166" height="24" rx="12" fill="#0a2720" stroke="#145340"/>
+<text x="107" y="36" fill="#34d399" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing="0.3" text-anchor="middle">MERGED · 2026.12.21</text>
+<text x="564" y="36" fill="#38bdf8" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" text-anchor="end">nanopb/nanopb #1259 ↗</text>
+<text x="24" y="74" fill="#f4f7fb" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.2">Nanopb · 嵌入式 C 嵌套遍历状态修复</text>
+<text x="24" y="104" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400">修复 pb_walk() 失败后字段迭代器与栈帧未恢复问题，按入口深度退栈</text>
+<text x="24" y="126" fill="#8b9ab0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400">且不改公开结构体；预检 max_depth 并通过禁用动态内存/递归全量单测。</text>
+</svg>
